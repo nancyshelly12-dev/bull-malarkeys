@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bull & Malarkey's | Restaurant & Bar</title>
+    <meta name="description" content="Bull & Malarkey's - Premium dining, craft drinks, and live entertainment. Experience the best food and atmosphere in town.">
+    <meta name="keywords" content="restaurant, bar, burgers, cocktails, live music, events, dining">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#D4A843',
+                        dark: '#0D0D0D',
+                        darkLight: '#1A1A1A',
+                        darkMid: '#141414',
+                        cream: '#FAF3E0',
+                        deepRed: '#8B1A1A',
+                    },
+                    fontFamily: {
+                        heading: ['Playfair Display', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
+    <style>
+        /* ==========================================
+           GLOBAL STYLES
+           ========================================== */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4A843;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c49a3a;
+        }
+
+        ::selection {
+            background: #D4A843;
+            color: #0D0D0D;
+        }
+
+        /* ==========================================
+           PAGE LOADER
+           ========================================== */
+        #pageLoader {
+            position: fixed;
+            inset: 0;
+            background: #0D0D0D;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        #pageLoader.loaded {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-ring {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-top-color: #D4A843;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* ==========================================
+           NAVBAR
+           ========================================== */
+        .navbar-scrolled {
+            background: rgba(13, 13, 13, 0.95) !important;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(212, 168, 67, 0.1);
+        }
+        .navbar-scrolled .nav-inner {
+            padding-top: 0.5rem !important;
+            padding-bottom: 0.5rem !important;
+        }
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #D4A843;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* ==========================================
+           HAMBURGER
+           ========================================== */
+        .hamburger-active .hamburger-line:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger-active .hamburger-line:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger-active .hamburger-line:nth-child(3) {
+            width: 28px;
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ==========================================
+           HERO
+           ========================================== */
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, #0D0D0D, transparent);
+            z-index: 15;
+        }
+
+        /* ==========================================
+           SECTION DIVIDER
+           ========================================== */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        .section-divider span.line {
+            width: 3rem;
+            height: 1px;
+            background: rgba(212, 168, 67, 0.5);
+        }
+        .section-divider span.diamond {
+            color: #D4A843;
+        }
+
+        /* ==========================================
+           BUTTONS
+           ========================================== */
+        .btn-primary {
+            background: #D4A843;
+            color: #0D0D0D;
+            padding: 1rem 2.5rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            background: #c49a3a;
+            transform: scale(1.03);
+        }
+        .btn-outline {
+            border: 2px solid rgba(250, 243, 224, 0.3);
+            color: #FAF3E0;
+            padding: 1rem 2.5rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-outline:hover {
+            border-color: #D4A843;
+            color: #D4A843;
+        }
+        .btn-gold-outline {
+            border: 2px solid #D4A843;
+            color: #D4A843;
+            padding: 1rem 2.5rem;
+            border-radius: 0.375rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        .btn-gold-outline:hover {
+            background: #D4A843;
+            color: #0D0D0D;
+        }
+
+        /* ==========================================
+           FILTER BUTTONS
+           ========================================== */
+        .filter-btn {
+            background: transparent;
+            border: 1px solid rgba(250, 243, 224, 0.15);
+            color: rgba(250, 243, 224, 0.5);
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .filter-btn:hover {
+            border-color: #D4A843;
+            color: #D4A843;
+        }
+        .filter-btn.active {
+            background: #D4A843;
+            border-color: #D4A843;
+            color: #0D0D0D;
+        }
+
+        /* ==========================================
+           GALLERY
+           ========================================== */
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            position: relative;
+        }
+        .gallery-item img {
+            transition: transform 0.6s ease;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+        .gallery-item .g-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 13, 13, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            border-radius: 0.75rem;
+        }
+        .gallery-item:hover .g-overlay {
+            opacity: 1;
+        }
+
+        /* ==========================================
+           LIGHTBOX
+           ========================================== */
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+        }
+        #lightbox.active {
+            display: flex;
+        }
+        #lightbox img {
+            max-width: 90vw;
+            max-height: 85vh;
+            object-fit: contain;
+            border-radius: 0.5rem;
+        }
+
+        /* ==========================================
+           FORM
+           ========================================== */
+        .form-input {
+            color-scheme: dark;
+        }
+        .form-input:focus {
+            border-color: #D4A843 !important;
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.08);
+            outline: none;
+        }
+
+        /* ==========================================
+           FAQ
+           ========================================== */
+        .faq-answer {
+            animation: slideDown 0.3s ease;
+        }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ==========================================
+           TIMELINE
+           ========================================== */
+        .timeline-dot {
+            position: absolute;
+            left: 1rem;
+            width: 1rem;
+            height: 1rem;
+            background: #D4A843;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            border: 4px solid #0D0D0D;
+            z-index: 2;
+        }
+        @media (min-width: 768px) {
+            .timeline-dot {
+                left: 50%;
+            }
+        }
+
+        /* ==========================================
+           ANIMATIONS
+           ========================================== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* ==========================================
+           GOLD GRADIENT TEXT
+           ========================================== */
+        .gold-text {
+            background: linear-gradient(135deg, #D4A843, #F0D078, #D4A843);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ==========================================
+           BACK TO TOP
+           ========================================== */
+        #backToTop {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 48px;
+            height: 48px;
+            background: #D4A843;
+            color: #0D0D0D;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 20px rgba(212, 168, 67, 0.3);
+        }
+        #backToTop.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        #backToTop:hover {
+            transform: scale(1.1);
+            background: #c49a3a;
+        }
+    </style>
+</head>
+<body class="bg-dark text-cream font-body">
+
+    <!-- ==========================================
+         PAGE LOADER
+         ========================================== -->
+    <div id="pageLoader">
+        <div class="loader-ring mb-4"></div>
+        <p class="font-heading text-primary text-xl font-bold">Bull & Malarkey's</p>
+        <p class="text-cream/40 text-xs tracking-[4px] uppercase mt-1">Loading Experience...</p>
+    </div>
+
+    <!-- ==========================================
+         NAVIGATION
+         ========================================== -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-[1000] transition-all duration-500 bg-transparent">
+        <div class="nav-inner max-w-7xl mx-auto px-6 py-5 flex items-center justify-between transition-all duration-500">
+            <!-- Logo -->
+            <a href="#hero" class="flex items-center gap-3 z-50">
+                <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                    <span class="font-heading text-dark text-xl font-bold">B</span>
+                </div>
+                <div>
+                    <h1 class="font-heading text-primary text-xl font-bold leading-tight">Bull & Malarkey's</h1>
+                    <p class="text-cream/50 text-xs tracking-[3px] uppercase">Restaurant & Bar</p>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <ul class="hidden lg:flex items-center gap-8">
+                <li><a href="#hero" class="nav-link active text-primary font-semibold text-sm tracking-wider uppercase">Home</a></li>
+                <li><a href="#menu" class="nav-link text-cream/70 hover:text-primary transition text-sm tracking-wider uppercase">Menu</a></li>
+                <li><a href="#events" class="nav-link text-cream/70 hover:text-primary transition text-sm tracking-wider uppercase">Events</a></li>
+                <li><a href="#about" class="nav-link text-cream/70 hover:text-primary transition text-sm tracking-wider uppercase">About</a></li>
+                <li><a href="#gallery" class="nav-link text-cream/70 hover:text-primary transition text-sm tracking-wider uppercase">Gallery</a></li>
+                <li><a href="#contact" class="nav-link text-cream/70 hover:text-primary transition text-sm tracking-wider uppercase">Contact</a></li>
+            </ul>
+
+            <!-- CTA -->
+            <a href="#contact" class="hidden lg:block btn-primary text-sm py-3 px-6">Reserve a Table</a>
+
+            <!-- Mobile Hamburger -->
+            <button id="menuToggle" class="lg:hidden flex flex-col gap-1.5 z-50">
+                <span class="hamburger-line w-7 h-0.5 bg-cream transition-all duration-300"></span>
+                <span class="hamburger-line w-7 h-0.5 bg-cream transition-all duration-300"></span>
+                <span class="hamburger-line w-5 h-0.5 bg-cream transition-all duration-300"></span>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden fixed inset-0 bg-dark/98 flex flex-col items-center justify-center gap-8 transform translate-x-full transition-transform duration-500 z-40">
+            <a href="#hero" class="mobile-link text-cream/70 font-heading text-3xl hover:text-primary transition">Home</a>
+            <a href="#menu" class="mobile-link text-cream/70 font-heading text-3xl hover:text-primary transition">Menu</a>
+            <a href="#events" class="mobile-link text-cream/70 font-heading text-3xl hover:text-primary transition">Events</a>
+            <a href="#about" class="mobile-link text-cream/70 font-heading text-3xl hover:text-primary transition">About</a>
+            <a href="#gallery" class="mobile-link text-cream/70 font-heading text-3xl hover:text-primary transition">Gallery</a>
+            <a href="#contact" class="mobile-link text-cream/70 font-heading text-3xl hover:text-primary transition">Contact</a>
+            <a href="#contact" class="mobile-link btn-primary mt-4">Reserve a Table</a>
+        </div>
+    </nav>
+
+    <!-- ==========================================
+         SECTION 1: HERO
+         ========================================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-dark/80 via-dark/60 to-dark z-10"></div>
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920')] bg-cover bg-center bg-fixed"></div>
+
+        <div class="absolute top-20 left-10 w-32 h-32 border border-primary/20 rounded-full z-10 animate-pulse hidden md:block"></div>
+        <div class="absolute bottom-32 right-16 w-48 h-48 border border-primary/10 rounded-full z-10 animate-pulse hidden md:block" style="animation-delay:1s;"></div>
+
+        <div class="relative z-20 text-center max-w-4xl mx-auto px-6">
+            <div data-aos="fade-down" data-aos-duration="800">
+                <p class="text-primary tracking-[6px] uppercase text-sm md:text-base mb-6 font-medium">Welcome to</p>
+            </div>
+            <h2 data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200" class="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-cream leading-tight mb-2">
+                Bull &<br><span class="text-primary">Malarkey's</span>
+            </h2>
+            <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="400" class="section-divider my-8">
+                <span class="line"></span>
+                <span class="diamond text-2xl">✦</span>
+                <span class="line"></span>
+            </div>
+            <p data-aos="fade-up" data-aos-duration="800" data-aos-delay="600" class="text-cream/70 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+                Where bold flavors meet good times. Crafted food, cold drinks, and unforgettable nights — all under one roof.
+            </p>
+            <div data-aos="fade-up" data-aos-duration="800" data-aos-delay="800" class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#menu" class="btn-primary">Explore Our Menu</a>
+                <a href="#contact" class="btn-outline">Reserve a Table</a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+            <div class="w-6 h-10 border-2 border-cream/30 rounded-full flex justify-center">
+                <div class="w-1 h-3 bg-primary rounded-full mt-2 animate-pulse"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         STATS BAR
+         ========================================== -->
+    <section class="bg-darkLight border-y border-primary/10">
+        <div class="max-w-7xl mx-auto px-6 py-8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div data-aos="fade-up" class="text-center">
+                <p class="text-primary text-3xl font-heading font-bold">15+</p>
+                <p class="text-cream/50 text-sm mt-1">Years of Service</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="100" class="text-center">
+                <p class="text-primary text-3xl font-heading font-bold">50+</p>
+                <p class="text-cream/50 text-sm mt-1">Menu Items</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="200" class="text-center">
+                <p class="text-primary text-3xl font-heading font-bold">100+</p>
+                <p class="text-cream/50 text-sm mt-1">Craft Drinks</p>
+            </div>
+            <div data-aos="fade-up" data-aos-delay="300" class="text-center">
+                <p class="text-primary text-3xl font-heading font-bold">4.8</p>
+                <p class="text-cream/50 text-sm mt-1">Star Rating</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         ABOUT PREVIEW
+         ========================================== -->
+    <section class="py-24 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000" class="relative">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800" alt="Restaurant Interior" class="rounded-lg w-full h-[500px] object-cover">
+                <div class="absolute -bottom-6 -right-6 bg-primary text-dark p-6 rounded-lg hidden md:block">
+                    <p class="font-heading text-4xl font-bold">15+</p>
+                    <p class="text-sm font-semibold">Years of<br>Excellence</p>
+                </div>
+                <div class="absolute -top-4 -left-4 w-full h-full border-2 border-primary/20 rounded-lg -z-10"></div>
+            </div>
+            <div data-aos="fade-left" data-aos-duration="1000">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">Our Story</p>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-cream mb-6 leading-tight">More Than Just a <span class="text-primary">Restaurant</span></h2>
+                <p class="text-cream/60 leading-relaxed mb-6">Bull & Malarkey's isn't just a place to eat — it's a place to belong. From our hand-crafted burgers to our perfectly poured pints, every detail is designed to make you feel at home.</p>
+                <p class="text-cream/60 leading-relaxed mb-8">Whether you're catching the big game, enjoying live music on the weekends, or just grabbing dinner with family, we've been the neighborhood's favorite gathering spot for over a decade.</p>
+                <div class="grid grid-cols-2 gap-6 mb-8">
+                    <div class="flex items-start gap-3">
+                        <span class="text-primary text-xl mt-1">✦</span>
+                        <div><p class="text-cream font-semibold">Fresh Ingredients</p><p class="text-cream/50 text-sm">Locally sourced daily</p></div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-primary text-xl mt-1">✦</span>
+                        <div><p class="text-cream font-semibold">Craft Cocktails</p><p class="text-cream/50 text-sm">Mixed with passion</p></div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-primary text-xl mt-1">✦</span>
+                        <div><p class="text-cream font-semibold">Live Entertainment</p><p class="text-cream/50 text-sm">Every weekend</p></div>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-primary text-xl mt-1">✦</span>
+                        <div><p class="text-cream font-semibold">Private Events</p><p class="text-cream/50 text-sm">Customized for you</p></div>
+                    </div>
+                </div>
+                <a href="#about" class="inline-flex items-center gap-2 text-primary font-semibold tracking-wider uppercase text-sm hover:gap-4 transition-all">
+                    Learn More About Us
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 2: FULL MENU
+         ========================================== -->
+    <section id="menu" class="py-24 px-6 bg-darkLight">
+        <div class="max-w-7xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">Crafted With Passion</p>
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-cream mb-4">Our <span class="text-primary">Menu</span></h2>
+                <div class="section-divider"><span class="line"></span><span class="diamond">✦</span><span class="line"></span></div>
+                <p class="text-cream/50 mt-4 max-w-xl mx-auto">Fresh ingredients, bold flavors, and recipes crafted with love.</p>
+            </div>
+
+            <!-- Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-14" data-aos="fade-up" data-aos-delay="100">
+                <button class="filter-btn active" data-filter="all" onclick="filterMenu('all', this)">All Items</button>
+                <button class="filter-btn" data-filter="starters" onclick="filterMenu('starters', this)">Starters</button>
+                <button class="filter-btn" data-filter="burgers" onclick="filterMenu('burgers', this)">Burgers</button>
+                <button class="filter-btn" data-filter="mains" onclick="filterMenu('mains', this)">Mains</button>
+                <button class="filter-btn" data-filter="sides" onclick="filterMenu('sides', this)">Sides</button>
+                <button class="filter-btn" data-filter="desserts" onclick="filterMenu('desserts', this)">Desserts</button>
+                <button class="filter-btn" data-filter="cocktails" onclick="filterMenu('cocktails', this)">Cocktails</button>
+                <button class="filter-btn" data-filter="beer" onclick="filterMenu('beer', this)">Beer & Wine</button>
+            </div>
+
+            <!-- ===== STARTERS ===== -->
+            <div class="menu-category mb-16" data-menu-cat="starters">
+                <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Starters</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=200" alt="Nachos" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Loaded Nachos</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$14</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Crispy tortilla chips, melted cheese, jalapeños, pico de gallo, sour cream & guacamole</p>
+                                <span class="inline-block mt-2 text-xs text-primary border border-primary/30 px-2 py-0.5 rounded-full">Shareable</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=200" alt="Wings" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Smoky BBQ Wings</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$13</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">12 crispy wings tossed in house-smoked BBQ sauce, served with ranch dip</p>
+                                <span class="inline-block mt-2 text-xs text-deepRed border border-deepRed/30 px-2 py-0.5 rounded-full">🌶 Spicy Option</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?w=200" alt="Pretzel" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Giant Bavarian Pretzel</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$11</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Warm soft pretzel with coarse sea salt, beer cheese dip and whole grain mustard</p>
+                                <span class="inline-block mt-2 text-xs text-primary border border-primary/30 px-2 py-0.5 rounded-full">Fan Favorite</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1506280754576-f6fa8a873550?w=200" alt="Calamari" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Crispy Calamari</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$15</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Lightly breaded fried calamari rings, marinara sauce and lemon aioli</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BURGERS ===== -->
+            <div class="menu-category mb-16" data-menu-cat="burgers">
+                <div class="flex items-center gap-6 mb-4" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Burgers</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <p class="text-cream/40 text-sm mb-8" data-aos="fade-up">All burgers served with choice of fries, onion rings, or side salad</p>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200" alt="Bull Burger" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">The Bull Burger</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$16</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Double smashed patty, aged cheddar, caramelized onions, bacon, house sauce, brioche bun</p>
+                                <span class="inline-block mt-2 text-xs bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded-full">🏆 Signature</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1553979459-d2229ba7433a?w=200" alt="Cheeseburger" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Classic Cheeseburger</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$13</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">8oz patty, American cheese, lettuce, tomato, pickles, onion, mustard & ketchup</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=200" alt="BBQ Burger" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Smokehouse BBQ Burger</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$17</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Beef patty, pulled pork, BBQ sauce, fried onion strings, cheddar, coleslaw, pretzel bun</p>
+                                <span class="inline-block mt-2 text-xs bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded-full">🔥 Most Popular</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1520072959219-c595dc870360?w=200" alt="Veggie" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Garden Smash Burger</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$14</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Plant-based patty, vegan cheese, avocado, roasted peppers, chipotle mayo</p>
+                                <span class="inline-block mt-2 text-xs text-green-400 border border-green-400/30 px-2 py-0.5 rounded-full">🌱 Vegetarian</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== MAINS ===== -->
+            <div class="menu-category mb-16" data-menu-cat="mains">
+                <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Main Courses</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=200" alt="Steak" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">12oz NY Strip Steak</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$38</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">USDA prime, herb butter, garlic mashed potatoes, seasonal vegetables, red wine jus</p>
+                                <span class="inline-block mt-2 text-xs bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded-full">🏆 Chef's Pick</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=200" alt="Fish" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Fish & Chips</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$19</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Beer-battered cod, thick cut chips, mushy peas, tartar sauce, malt vinegar</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?w=200" alt="Ribs" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">BBQ Ribs Half Rack</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$29</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Slow smoked baby back ribs, house BBQ glaze, coleslaw, corn on the cob</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=200" alt="Chicken" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1">
+                                    <h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Grilled Chicken Platter</h4>
+                                    <span class="text-primary font-heading text-lg md:text-xl font-bold whitespace-nowrap">$22</span>
+                                </div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Herb-marinated chicken breast, roasted potatoes, seasonal greens, lemon butter</p>
+                                <span class="inline-block mt-2 text-xs text-green-400 border border-green-400/30 px-2 py-0.5 rounded-full">🥗 Healthy Choice</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== SIDES ===== -->
+            <div class="menu-category mb-16" data-menu-cat="sides">
+                <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Sides</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-dark p-5 rounded-lg border border-cream/5 hover:border-primary/20 transition" data-aos="fade-up"><p class="font-heading text-lg font-bold text-cream mb-1">Classic Fries</p><p class="text-cream/40 text-xs mb-2">Golden crispy, seasoned</p><p class="text-primary font-heading text-xl font-bold">$5</p></div>
+                    <div class="bg-dark p-5 rounded-lg border border-cream/5 hover:border-primary/20 transition" data-aos="fade-up" data-aos-delay="50"><p class="font-heading text-lg font-bold text-cream mb-1">Onion Rings</p><p class="text-cream/40 text-xs mb-2">Beer battered</p><p class="text-primary font-heading text-xl font-bold">$6</p></div>
+                    <div class="bg-dark p-5 rounded-lg border border-cream/5 hover:border-primary/20 transition" data-aos="fade-up" data-aos-delay="100"><p class="font-heading text-lg font-bold text-cream mb-1">Mac & Cheese</p><p class="text-cream/40 text-xs mb-2">Four cheese blend</p><p class="text-primary font-heading text-xl font-bold">$7</p></div>
+                    <div class="bg-dark p-5 rounded-lg border border-cream/5 hover:border-primary/20 transition" data-aos="fade-up" data-aos-delay="150"><p class="font-heading text-lg font-bold text-cream mb-1">Side Salad</p><p class="text-cream/40 text-xs mb-2">Mixed greens</p><p class="text-primary font-heading text-xl font-bold">$5</p></div>
+                </div>
+            </div>
+
+            <!-- ===== DESSERTS ===== -->
+            <div class="menu-category mb-16" data-menu-cat="desserts">
+                <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Desserts</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=200" alt="Cake" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1"><h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Chocolate Lava Cake</h4><span class="text-primary font-heading text-lg md:text-xl font-bold">$9</span></div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Warm chocolate cake, molten center, vanilla bean ice cream</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=200" alt="Cheesecake" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1"><h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">NY Cheesecake</h4><span class="text-primary font-heading text-lg md:text-xl font-bold">$8</span></div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Classic New York cheesecake, graham cracker crust, berry compote</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== COCKTAILS ===== -->
+            <div class="menu-category mb-16 bg-dark rounded-2xl p-8 md:p-10" data-menu-cat="cocktails">
+                <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Craft Cocktails</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="menu-item" data-aos="fade-up">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=200" alt="Old Fashioned" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1"><h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Malarkey's Old Fashioned</h4><span class="text-primary font-heading text-lg md:text-xl font-bold">$12</span></div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Bourbon, bitters, muddled orange, luxardo cherry, hand-carved ice</p>
+                                <span class="inline-block mt-2 text-xs bg-primary/20 text-primary border border-primary/30 px-2 py-0.5 rounded-full">🏆 Signature</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=200" alt="Negroni" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1"><h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Bull's Negroni</h4><span class="text-primary font-heading text-lg md:text-xl font-bold">$13</span></div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Aged gin, Campari, sweet vermouth, orange peel, large ice cube</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1560508180-03f285f67ded?w=200" alt="Mojito" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1"><h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Garden Mojito</h4><span class="text-primary font-heading text-lg md:text-xl font-bold">$11</span></div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">White rum, fresh mint, cucumber, lime, simple syrup, soda</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="flex items-start gap-5 group">
+                            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=200" alt="Margarita" class="w-24 h-24 md:w-28 md:h-28 rounded-lg object-cover group-hover:scale-105 transition duration-300 flex-shrink-0">
+                            <div class="flex-1">
+                                <div class="flex items-start justify-between gap-2 mb-1"><h4 class="font-heading text-lg md:text-xl font-bold text-cream group-hover:text-primary transition">Spicy Mezcal Margarita</h4><span class="text-primary font-heading text-lg md:text-xl font-bold">$14</span></div>
+                                <div class="w-full border-b border-dashed border-cream/10 mb-2"></div>
+                                <p class="text-cream/50 text-sm">Mezcal, fresh lime, agave, jalapeño, tajin rim, smoked salt</p>
+                                <span class="inline-block mt-2 text-xs text-deepRed border border-deepRed/30 px-2 py-0.5 rounded-full">🌶 Spicy</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== BEER & WINE ===== -->
+            <div class="menu-category mb-8" data-menu-cat="beer">
+                <div class="flex items-center gap-6 mb-8" data-aos="fade-up">
+                    <h3 class="font-heading text-3xl font-bold text-cream whitespace-nowrap">Beer & Wine</h3>
+                    <div class="flex-1 h-px bg-primary/20"></div>
+                    <span class="text-primary text-xl">✦</span>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div data-aos="fade-up">
+                        <h4 class="font-heading text-xl font-bold text-primary mb-6 border-b border-primary/20 pb-3">Draft Beer</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">House Lager</p><p class="text-cream/40 text-xs">16oz / 20oz</p></div><p class="text-primary font-heading font-bold">$5/$7</p></div>
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">Guinness</p><p class="text-cream/40 text-xs">16oz</p></div><p class="text-primary font-heading font-bold">$7</p></div>
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">IPA Rotating</p><p class="text-cream/40 text-xs">16oz</p></div><p class="text-primary font-heading font-bold">$6</p></div>
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">Blue Moon</p><p class="text-cream/40 text-xs">16oz</p></div><p class="text-primary font-heading font-bold">$6</p></div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="100">
+                        <h4 class="font-heading text-xl font-bold text-primary mb-6 border-b border-primary/20 pb-3">Bottles</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between"><p class="text-cream font-semibold">Budweiser</p><p class="text-primary font-heading font-bold">$4</p></div>
+                            <div class="flex justify-between"><p class="text-cream font-semibold">Coors Light</p><p class="text-primary font-heading font-bold">$4</p></div>
+                            <div class="flex justify-between"><p class="text-cream font-semibold">Corona Extra</p><p class="text-primary font-heading font-bold">$5</p></div>
+                            <div class="flex justify-between"><p class="text-cream font-semibold">Heineken</p><p class="text-primary font-heading font-bold">$5</p></div>
+                        </div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200">
+                        <h4 class="font-heading text-xl font-bold text-primary mb-6 border-b border-primary/20 pb-3">Wine</h4>
+                        <div class="space-y-4">
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">House Red</p><p class="text-cream/40 text-xs">Glass / Bottle</p></div><p class="text-primary font-heading font-bold">$8/$28</p></div>
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">House White</p><p class="text-cream/40 text-xs">Glass / Bottle</p></div><p class="text-primary font-heading font-bold">$8/$28</p></div>
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">Prosecco</p><p class="text-cream/40 text-xs">Glass / Bottle</p></div><p class="text-primary font-heading font-bold">$9/$32</p></div>
+                            <div class="flex justify-between"><div><p class="text-cream font-semibold">Cabernet</p><p class="text-cream/40 text-xs">Glass / Bottle</p></div><p class="text-primary font-heading font-bold">$11/$40</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Allergen -->
+            <div class="bg-dark border border-primary/10 rounded-lg p-6 text-center" data-aos="fade-up">
+                <p class="text-cream/40 text-sm">⚠️ Please inform your server of any allergies. Menu items and prices subject to change.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 3: EVENTS
+         ========================================== -->
+    <section id="events" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">What's Happening</p>
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-cream mb-4">Events & <span class="text-primary">Specials</span></h2>
+                <div class="section-divider"><span class="line"></span><span class="diamond">✦</span><span class="line"></span></div>
+            </div>
+
+            <!-- Weekly Events -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20">
+                <div data-aos="fade-up" class="bg-darkLight rounded-xl overflow-hidden border border-cream/5 hover:border-primary/20 transition group">
+                    <div class="bg-primary/10 px-6 py-4 border-b border-primary/10"><p class="text-primary font-heading text-2xl font-bold">Monday</p></div>
+                    <div class="p-6"><h4 class="font-heading text-xl font-bold text-cream mb-2 group-hover:text-primary transition">Meatball Monday</h4><p class="text-cream/50 text-sm mb-3">All-you-can-eat meatball pasta for $15 + wine specials</p><span class="text-primary text-sm">🕐 5PM - Close</span></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-darkLight rounded-xl overflow-hidden border border-cream/5 hover:border-primary/20 transition group">
+                    <div class="bg-primary/10 px-6 py-4 border-b border-primary/10"><p class="text-primary font-heading text-2xl font-bold">Tuesday</p></div>
+                    <div class="p-6"><h4 class="font-heading text-xl font-bold text-cream mb-2 group-hover:text-primary transition">Taco Tuesday + Trivia</h4><p class="text-cream/50 text-sm mb-3">$2 tacos all night + pub trivia at 7PM. Win prizes!</p><span class="text-primary text-sm">🕐 4PM - 10PM</span></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-darkLight rounded-xl overflow-hidden border border-cream/5 hover:border-primary/20 transition group">
+                    <div class="bg-primary/10 px-6 py-4 border-b border-primary/10"><p class="text-primary font-heading text-2xl font-bold">Wednesday</p></div>
+                    <div class="p-6"><h4 class="font-heading text-xl font-bold text-cream mb-2 group-hover:text-primary transition">Wing Wednesday</h4><p class="text-cream/50 text-sm mb-3">50 cent wings all night! 8 flavors + draft specials</p><span class="text-primary text-sm">🕐 5PM - Close</span></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="bg-darkLight rounded-xl overflow-hidden border border-cream/5 hover:border-primary/20 transition group">
+                    <div class="bg-primary/10 px-6 py-4 border-b border-primary/10"><p class="text-primary font-heading text-2xl font-bold">Thursday</p></div>
+                    <div class="p-6"><h4 class="font-heading text-xl font-bold text-cream mb-2 group-hover:text-primary transition">Craft Beer + Open Mic</h4><p class="text-cream/50 text-sm mb-3">Half price craft pints 5-8PM + open mic night at 8PM</p><span class="text-primary text-sm">🕐 5PM - Close</span></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400" class="bg-darkLight rounded-xl overflow-hidden border border-cream/5 hover:border-primary/20 transition group relative">
+                    <div class="absolute top-3 right-3 bg-primary text-dark text-xs font-bold px-2 py-1 rounded-full z-10">FEATURED</div>
+                    <div class="bg-primary/10 px-6 py-4 border-b border-primary/10"><p class="text-primary font-heading text-2xl font-bold">Friday</p></div>
+                    <div class="p-6"><h4 class="font-heading text-xl font-bold text-cream mb-2 group-hover:text-primary transition">Live Music Night 🎸</h4><p class="text-cream/50 text-sm mb-3">Local bands & acoustic sets every Friday. No cover!</p><span class="text-primary text-sm">🕐 8PM - 1AM</span></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="500" class="bg-darkLight rounded-xl overflow-hidden border border-cream/5 hover:border-primary/20 transition group">
+                    <div class="bg-primary/10 px-6 py-4 border-b border-primary/10"><p class="text-primary font-heading text-2xl font-bold">Sat & Sun</p></div>
+                    <div class="p-6"><h4 class="font-heading text-xl font-bold text-cream mb-2 group-hover:text-primary transition">Weekend Party + Game Day 🏈</h4><p class="text-cream/50 text-sm mb-3">Saturday DJ + dancing. Sunday: 10 screens, $5 drafts, wing specials</p><span class="text-primary text-sm">🕐 All Day Events</span></div>
+                </div>
+            </div>
+
+            <!-- Happy Hour -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div data-aos="fade-right"><img src="https://images.unsplash.com/photo-1575444758702-4a6b9222336e?w=800" alt="Happy Hour" class="rounded-xl w-full h-[400px] object-cover"></div>
+                <div data-aos="fade-left">
+                    <span class="inline-block bg-primary text-dark text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider mb-6">Mon - Fri</span>
+                    <h3 class="font-heading text-4xl font-bold text-cream mb-6">Happy Hour <span class="text-primary">4-7PM</span></h3>
+                    <p class="text-cream/60 leading-relaxed mb-8">Half price appetizers, discounted cocktails, and cold draft beer every weekday!</p>
+                    <div class="space-y-3 mb-8">
+                        <div class="flex items-center gap-4 bg-darkLight rounded-lg p-4"><span class="text-primary text-xl">🍺</span><div><p class="text-cream font-semibold">Draft Beer</p><p class="text-cream/50 text-sm">$3 off all pints</p></div></div>
+                        <div class="flex items-center gap-4 bg-darkLight rounded-lg p-4"><span class="text-primary text-xl">🍹</span><div><p class="text-cream font-semibold">Cocktails</p><p class="text-cream/50 text-sm">$3 off all cocktails</p></div></div>
+                        <div class="flex items-center gap-4 bg-darkLight rounded-lg p-4"><span class="text-primary text-xl">🍟</span><div><p class="text-cream font-semibold">Appetizers</p><p class="text-cream/50 text-sm">50% off select starters</p></div></div>
+                    </div>
+                    <a href="#contact" class="btn-primary">Reserve Your Spot</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 4: ABOUT
+         ========================================== -->
+    <section id="about" class="py-24 px-6 bg-darkLight">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">Our Story</p>
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-cream mb-4">About <span class="text-primary">Us</span></h2>
+                <div class="section-divider"><span class="line"></span><span class="diamond">✦</span><span class="line"></span></div>
+            </div>
+
+            <!-- Story -->
+            <div class="grid lg:grid-cols-2 gap-16 items-center mb-24">
+                <div data-aos="fade-right">
+                    <h3 class="font-heading text-3xl md:text-4xl font-bold text-cream mb-6">Born From <span class="text-primary">Passion</span></h3>
+                    <p class="text-cream/60 leading-relaxed mb-6">Bull & Malarkey's was born in 2009 from one simple dream — to create a place where everyone feels welcome. Founded by longtime friends Michael "Bull" O'Brien and Patrick Malarkey.</p>
+                    <p class="text-cream/60 leading-relaxed mb-6">What started as a small neighborhood bar quickly grew into one of the area's most beloved restaurants, known for hearty food, craft cocktails, and lively atmosphere.</p>
+                    <p class="text-cream/60 leading-relaxed">Today, we serve hundreds of guests every week — families, sports fans, first dates, work parties, and everyone in between.</p>
+                </div>
+                <div data-aos="fade-left" class="relative">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Restaurant" class="rounded-xl w-full h-[450px] object-cover">
+                    <div class="absolute -bottom-6 -left-6 bg-dark border border-primary/20 p-6 rounded-lg hidden md:block"><p class="font-heading text-5xl font-bold text-primary">2009</p><p class="text-cream/60 text-sm">Year Founded</p></div>
+                </div>
+            </div>
+
+            <!-- Timeline -->
+            <div class="max-w-5xl mx-auto mb-24">
+                <h3 class="font-heading text-3xl font-bold text-cream text-center mb-12" data-aos="fade-up">The <span class="text-primary">Timeline</span></h3>
+                <div class="relative">
+                    <div class="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-primary/20 -translate-x-1/2"></div>
+                    <div class="space-y-12">
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8" data-aos="fade-up">
+                            <div class="md:w-1/2 md:text-right md:pr-12 pl-12 md:pl-0"><p class="text-primary font-heading text-3xl font-bold mb-1">2009</p><h4 class="text-cream font-heading text-xl font-bold mb-1">The Beginning</h4><p class="text-cream/50 text-sm">Opened with 8 tables and a dream. First week sells out every night.</p></div>
+                            <div class="timeline-dot"></div>
+                            <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+                        </div>
+                        <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center gap-8" data-aos="fade-up">
+                            <div class="md:w-1/2 md:text-left md:pl-12 pl-12 md:pl-0"><p class="text-primary font-heading text-3xl font-bold mb-1">2012</p><h4 class="text-cream font-heading text-xl font-bold mb-1">First Expansion</h4><p class="text-cream/50 text-sm">Expanded dining room + full bar. "Best Burger in Town" award.</p></div>
+                            <div class="timeline-dot"></div>
+                            <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+                        </div>
+                        <div class="relative flex flex-col md:flex-row items-start md:items-center gap-8" data-aos="fade-up">
+                            <div class="md:w-1/2 md:text-right md:pr-12 pl-12 md:pl-0"><p class="text-primary font-heading text-3xl font-bold mb-1">2015</p><h4 class="text-cream font-heading text-xl font-bold mb-1">Live Music Begins</h4><p class="text-cream/50 text-sm">Friday nights transform with live bands. Lines out the door every weekend.</p></div>
+                            <div class="timeline-dot"></div>
+                            <div class="md:w-1/2 md:pl-12 hidden md:block"></div>
+                        </div>
+                        <div class="relative flex flex-col md:flex-row-reverse items-start md:items-center gap-8" data-aos="fade-up">
+                            <div class="md:w-1/2 md:text-left md:pl-12 pl-12 md:pl-0"><p class="text-primary font-heading text-3xl font-bold mb-1">Today</p><h4 class="text-cream font-heading text-xl font-bold mb-1">Still Going Strong</h4><p class="text-cream/50 text-sm">15+ years. Same heart, same passion. Better food, better drinks, more memories.</p></div>
+                            <div class="timeline-dot" style="background:#D4A843; animation: pulse 2s infinite;"></div>
+                            <div class="md:w-1/2 md:pr-12 hidden md:block"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team -->
+            <h3 class="font-heading text-3xl font-bold text-cream text-center mb-12" data-aos="fade-up">Meet the <span class="text-primary">Team</span></h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-20">
+                <div data-aos="fade-up" class="text-center group">
+                    <div class="relative overflow-hidden rounded-xl mb-4"><img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400" alt="Michael" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"></div>
+                    <h4 class="font-heading text-xl font-bold text-cream mb-1">Michael "Bull" O'Brien</h4><p class="text-primary text-sm font-semibold tracking-wider uppercase mb-2">Co-Founder & Owner</p><p class="text-cream/50 text-sm">The vision and the muscle behind everything.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="text-center group">
+                    <div class="relative overflow-hidden rounded-xl mb-4"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400" alt="Patrick" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"></div>
+                    <h4 class="font-heading text-xl font-bold text-cream mb-1">Patrick Malarkey</h4><p class="text-primary text-sm font-semibold tracking-wider uppercase mb-2">Co-Founder & Bar Director</p><p class="text-cream/50 text-sm">The man behind every legendary cocktail.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="text-center group">
+                    <div class="relative overflow-hidden rounded-xl mb-4"><img src="https://images.unsplash.com/photo-1607631568010-a87245c0daf8?w=400" alt="Chef" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"></div>
+                    <h4 class="font-heading text-xl font-bold text-cream mb-1">Chef Maria Santos</h4><p class="text-primary text-sm font-semibold tracking-wider uppercase mb-2">Executive Chef</p><p class="text-cream/50 text-sm">20 years of kitchen mastery in every dish.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300" class="text-center group">
+                    <div class="relative overflow-hidden rounded-xl mb-4"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400" alt="Manager" class="w-full h-72 object-cover group-hover:scale-105 transition duration-500"></div>
+                    <h4 class="font-heading text-xl font-bold text-cream mb-1">Sarah Thompson</h4><p class="text-primary text-sm font-semibold tracking-wider uppercase mb-2">General Manager</p><p class="text-cream/50 text-sm">Keeps every plate warm and every guest happy.</p>
+                </div>
+            </div>
+
+            <!-- Values -->
+            <div class="grid md:grid-cols-3 gap-8">
+                <div data-aos="fade-up" class="text-center p-8">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🍽️</div>
+                    <h4 class="font-heading text-2xl font-bold text-cream mb-4">Quality First</h4>
+                    <p class="text-cream/50 leading-relaxed">Every ingredient sourced fresh, every dish cooked to order, every drink crafted with care.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="text-center p-8">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">❤️</div>
+                    <h4 class="font-heading text-2xl font-bold text-cream mb-4">Community Love</h4>
+                    <p class="text-cream/50 leading-relaxed">We invest in local events, charities, and the people who make this community great.</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="text-center p-8">
+                    <div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">🎉</div>
+                    <h4 class="font-heading text-2xl font-bold text-cream mb-4">Good Times</h4>
+                    <p class="text-cream/50 leading-relaxed">Every visit should leave you with a smile, a full belly, and a reason to come back.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 5: GALLERY
+         ========================================== -->
+    <section id="gallery" class="py-24 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">A Visual Feast</p>
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-cream mb-4">Our <span class="text-primary">Gallery</span></h2>
+                <div class="section-divider"><span class="line"></span><span class="diamond">✦</span><span class="line"></span></div>
+            </div>
+
+            <!-- Gallery Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up">
+                <button class="filter-btn active" onclick="filterGallery('all', this)">All</button>
+                <button class="filter-btn" onclick="filterGallery('food', this)">Food</button>
+                <button class="filter-btn" onclick="filterGallery('drinks', this)">Drinks</button>
+                <button class="filter-btn" onclick="filterGallery('venue', this)">Venue</button>
+                <button class="filter-btn" onclick="filterGallery('events', this)">Events</button>
+            </div>
+
+            <!-- Gallery Grid -->
+            <div class="columns-1 sm:columns-2 lg:columns-3 gap-4 space-y-4">
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="food" style="height:300px;" onclick="openLightbox(0)" data-aos="fade-up">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=800" alt="Bull Burger">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">The Bull Burger</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="venue" style="height:380px;" onclick="openLightbox(1)" data-aos="fade-up" data-aos-delay="50">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800" alt="Interior">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Main Dining Room</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="drinks" style="height:260px;" onclick="openLightbox(2)" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=800" alt="Old Fashioned">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Old Fashioned</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="events" style="height:340px;" onclick="openLightbox(3)" data-aos="fade-up" data-aos-delay="150">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800" alt="Live Music">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Friday Live Music</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="food" style="height:280px;" onclick="openLightbox(4)" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800" alt="Steak">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">NY Strip Steak</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="drinks" style="height:320px;" onclick="openLightbox(5)" data-aos="fade-up" data-aos-delay="250">
+                    <img src="https://images.unsplash.com/photo-1536935338788-846bb9981813?w=800" alt="Cocktails">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Craft Cocktails</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="venue" style="height:260px;" onclick="openLightbox(6)" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800" alt="Bar">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">The Bar</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="food" style="height:300px;" onclick="openLightbox(7)" data-aos="fade-up" data-aos-delay="350">
+                    <img src="https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=800" alt="Nachos">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Loaded Nachos</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="events" style="height:350px;" onclick="openLightbox(8)" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=800" alt="Game Day">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Game Day Sunday</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="food" style="height:280px;" onclick="openLightbox(9)" data-aos="fade-up" data-aos-delay="450">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800" alt="Cake">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Chocolate Lava Cake</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="venue" style="height:300px;" onclick="openLightbox(10)" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Patio">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Outdoor Patio</p></div></div>
+                </div>
+                <div class="gallery-item break-inside-avoid gal-item" data-gal-cat="drinks" style="height:270px;" onclick="openLightbox(11)" data-aos="fade-up" data-aos-delay="550">
+                    <img src="https://images.unsplash.com/photo-1560508180-03f285f67ded?w=800" alt="Mojito">
+                    <div class="g-overlay"><div class="text-center"><p class="text-primary text-3xl mb-1">🔍</p><p class="text-cream font-semibold text-sm">Garden Mojito</p></div></div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12" data-aos="fade-up">
+                <p class="text-cream/50 mb-4">Follow us for daily content</p>
+                <a href="#" class="btn-gold-outline inline-flex items-center gap-2"><span>📸</span> @BullMalarkeys</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         TESTIMONIALS
+         ========================================== -->
+    <section class="py-24 px-6 bg-darkLight">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">What People Say</p>
+                <h2 class="font-heading text-4xl md:text-5xl font-bold text-cream mb-4">Guest <span class="text-primary">Reviews</span></h2>
+                <div class="section-divider"><span class="line"></span><span class="diamond">✦</span><span class="line"></span></div>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div data-aos="fade-up" class="bg-dark p-8 rounded-lg border border-cream/5 hover:border-primary/20 transition">
+                    <div class="flex gap-1 mb-4"><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span></div>
+                    <p class="text-cream/70 italic mb-6 leading-relaxed">"Best burgers in town, hands down. The atmosphere is incredible and the staff always makes you feel like family."</p>
+                    <div class="flex items-center gap-3"><div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center"><span class="text-primary font-bold">JM</span></div><div><p class="text-cream font-semibold">Jake Morrison</p><p class="text-cream/40 text-sm">Regular Customer</p></div></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="bg-dark p-8 rounded-lg border border-cream/5 hover:border-primary/20 transition">
+                    <div class="flex gap-1 mb-4"><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span></div>
+                    <p class="text-cream/70 italic mb-6 leading-relaxed">"We hosted our company party here and it was perfect. The private event team went above and beyond."</p>
+                    <div class="flex items-center gap-3"><div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center"><span class="text-primary font-bold">SR</span></div><div><p class="text-cream font-semibold">Sarah Rodriguez</p><p class="text-cream/40 text-sm">Event Host</p></div></div>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="bg-dark p-8 rounded-lg border border-cream/5 hover:border-primary/20 transition">
+                    <div class="flex gap-1 mb-4"><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span><span class="text-primary">★</span></div>
+                    <p class="text-cream/70 italic mb-6 leading-relaxed">"Friday night live music is a must! The Old Fashioned is the best I've ever had. Our go-to date night spot."</p>
+                    <div class="flex items-center gap-3"><div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center"><span class="text-primary font-bold">DW</span></div><div><p class="text-cream font-semibold">David & Lisa W.</p><p class="text-cream/40 text-sm">Loyal Guests</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         RESERVATION CTA
+         ========================================== -->
+    <section class="py-24 px-6 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1920')] bg-cover bg-center bg-fixed"></div>
+        <div class="absolute inset-0 bg-dark/85"></div>
+        <div class="relative z-10 max-w-4xl mx-auto text-center" data-aos="zoom-in">
+            <p class="text-primary tracking-[4px] uppercase text-sm mb-4">Don't Miss Out</p>
+            <h2 class="font-heading text-4xl md:text-6xl font-bold text-cream mb-6">Reserve Your <span class="text-primary">Table</span> Tonight</h2>
+            <p class="text-cream/60 text-lg max-w-2xl mx-auto mb-10">Whether it's a casual dinner, a celebration, or just a night out — we've got the perfect table waiting.</p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#contact" class="btn-primary">Make a Reservation</a>
+                <a href="tel:+15551234567" class="btn-outline">📞 Call Us Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         SECTION 6: CONTACT
+         ========================================== -->
+    <section id="contact" class="py-24 px-6 bg-darkLight">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <p class="text-primary tracking-[4px] uppercase text-sm mb-4">We'd Love to Hear From You</p>
+                <h2 class="font-heading text-4xl md:text-6xl font-bold text-cream mb-4">Contact <span class="text-primary">Us</span></h2>
+                <div class="section-divider"><span class="line"></span><span class="diamond">✦</span><span class="line"></span></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Info -->
+                <div data-aos="fade-right">
+                    <h3 class="font-heading text-3xl font-bold text-cream mb-8">Get In <span class="text-primary">Touch</span></h3>
+                    <div class="space-y-5 mb-10">
+                        <div class="flex items-start gap-5 bg-dark p-6 rounded-xl border border-cream/5 hover:border-primary/20 transition">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 text-xl">📍</div>
+                            <div><p class="text-cream font-semibold mb-1">Location</p><p class="text-cream/50 text-sm">123 Main Street, Your City, ST 12345</p><a href="https://maps.google.com" target="_blank" class="text-primary text-sm hover:underline mt-1 inline-block">Get Directions →</a></div>
+                        </div>
+                        <div class="flex items-start gap-5 bg-dark p-6 rounded-xl border border-cream/5 hover:border-primary/20 transition">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 text-xl">📞</div>
+                            <div><p class="text-cream font-semibold mb-1">Phone</p><a href="tel:+15551234567" class="text-cream/50 text-sm hover:text-primary transition">(555) 123-4567</a></div>
+                        </div>
+                        <div class="flex items-start gap-5 bg-dark p-6 rounded-xl border border-cream/5 hover:border-primary/20 transition">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 text-xl">📧</div>
+                            <div><p class="text-cream font-semibold mb-1">Email</p><a href="mailto:info@bullmalarkeys.com" class="text-cream/50 text-sm hover:text-primary transition">info@bullmalarkeys.com</a></div>
+                        </div>
+                        <div class="flex items-start gap-5 bg-dark p-6 rounded-xl border border-cream/5 hover:border-primary/20 transition">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0 text-xl">🕐</div>
+                            <div class="w-full"><p class="text-cream font-semibold mb-3">Hours</p>
+                                <div class="space-y-1 text-sm">
+                                    <div class="flex justify-between"><span class="text-cream/50">Mon-Thu</span><span class="text-cream">11AM-11PM</span></div>
+                                    <div class="flex justify-between"><span class="text-cream/50">Fri-Sat</span><span class="text-cream">11AM-2AM</span></div>
+                                    <div class="flex justify-between"><span class="text-cream/50">Sunday</span><span class="text-cream">10AM-10PM</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div><p class="text-cream/50 text-sm mb-4">Follow us:</p>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-12 h-12 bg-dark border border-cream/10 rounded-full flex items-center justify-center text-cream/50 hover:border-primary hover:text-primary transition">f</a>
+                            <a href="#" class="w-12 h-12 bg-dark border border-cream/10 rounded-full flex items-center justify-center text-cream/50 hover:border-primary hover:text-primary transition">📸</a>
+                            <a href="#" class="w-12 h-12 bg-dark border border-cream/10 rounded-full flex items-center justify-center text-cream/50 hover:border-primary hover:text-primary transition">𝕏</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <div data-aos="fade-left">
+                    <div class="bg-dark rounded-2xl p-8 md:p-10 border border-cream/5">
+                        <h3 class="font-heading text-3xl font-bold text-cream mb-2">Make a <span class="text-primary">Reservation</span></h3>
+                        <p class="text-cream/50 text-sm mb-8">Fill out the form and we'll confirm within a few hours.</p>
+                        <form id="reservationForm" class="space-y-5">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">First Name *</label><input type="text" required placeholder="John" class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm placeholder:text-cream/20"></div>
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Last Name *</label><input type="text" required placeholder="Smith" class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm placeholder:text-cream/20"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Email *</label><input type="email" required placeholder="john@email.com" class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm placeholder:text-cream/20"></div>
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Phone *</label><input type="tel" required placeholder="(555) 000-0000" class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm placeholder:text-cream/20"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Date *</label><input type="date" required class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm"></div>
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Time *</label>
+                                    <select required class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm">
+                                        <option value="" class="bg-dark">Select Time</option>
+                                        <option class="bg-dark">11:00 AM</option><option class="bg-dark">12:00 PM</option><option class="bg-dark">1:00 PM</option>
+                                        <option class="bg-dark">5:00 PM</option><option class="bg-dark">5:30 PM</option><option class="bg-dark">6:00 PM</option>
+                                        <option class="bg-dark">6:30 PM</option><option class="bg-dark">7:00 PM</option><option class="bg-dark">7:30 PM</option>
+                                        <option class="bg-dark">8:00 PM</option><option class="bg-dark">8:30 PM</option><option class="bg-dark">9:00 PM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Party Size *</label>
+                                    <select required class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm">
+                                        <option value="" class="bg-dark">Guests</option>
+                                        <option class="bg-dark">1</option><option class="bg-dark">2</option><option class="bg-dark">3</option><option class="bg-dark">4</option>
+                                        <option class="bg-dark">5</option><option class="bg-dark">6</option><option class="bg-dark">7-10</option><option class="bg-dark">10-20</option><option class="bg-dark">20+</option>
+                                    </select>
+                                </div>
+                                <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Occasion</label>
+                                    <select class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm">
+                                        <option value="" class="bg-dark">Optional</option>
+                                        <option class="bg-dark">Birthday</option><option class="bg-dark">Anniversary</option><option class="bg-dark">Date Night</option>
+                                        <option class="bg-dark">Business</option><option class="bg-dark">Family</option><option class="bg-dark">Private Event</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div><label class="block text-cream/60 text-xs uppercase tracking-wider mb-2">Special Requests</label><textarea rows="3" placeholder="Allergies, seating preferences..." class="form-input w-full bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-lg text-sm placeholder:text-cream/20 resize-none"></textarea></div>
+                            <button type="submit" class="w-full bg-primary text-dark py-4 rounded-lg font-bold tracking-wider uppercase hover:bg-primary/90 transition text-sm transform hover:scale-[1.02] active:scale-100">Reserve My Table</button>
+                            <p class="text-cream/30 text-xs text-center">We'll confirm within 2 hours</p>
+                        </form>
+                        <div id="successMsg" class="hidden text-center py-12">
+                            <div class="text-6xl mb-4">🎉</div>
+                            <h3 class="font-heading text-2xl font-bold text-cream mb-2">Reservation Received!</h3>
+                            <p class="text-cream/50">We'll confirm your booking within 2 hours. See you soon!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Map -->
+            <div class="mt-16 rounded-2xl overflow-hidden border border-cream/5" data-aos="fade-up">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a23e28c1191%3A0x49f75d3281df052a!2s150%20Park%20Row%2C%20New%20York%2C%20NY%2010007!5e0!3m2!1sen!2sus!4v1568780535611!5m2!1sen!2sus" width="100%" height="400" style="border:0; filter:invert(90%) hue-rotate(180deg) brightness(0.9);" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <!-- FAQ -->
+            <div class="max-w-4xl mx-auto mt-24">
+                <h3 class="font-heading text-3xl font-bold text-cream text-center mb-12" data-aos="fade-up">Frequently Asked <span class="text-primary">Questions</span></h3>
+                <div class="space-y-4">
+                    <div data-aos="fade-up" class="bg-dark rounded-xl border border-cream/5 overflow-hidden">
+                        <button class="faq-btn w-full text-left px-6 py-5 flex items-center justify-between group" onclick="toggleFaq(this)"><span class="text-cream font-semibold group-hover:text-primary transition">Do I need a reservation?</span><span class="text-primary text-xl">+</span></button>
+                        <div class="faq-answer hidden px-6 pb-5"><p class="text-cream/50 text-sm">Walk-ins are welcome, but we recommend reservations on weekends and for groups of 6+.</p></div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="50" class="bg-dark rounded-xl border border-cream/5 overflow-hidden">
+                        <button class="faq-btn w-full text-left px-6 py-5 flex items-center justify-between group" onclick="toggleFaq(this)"><span class="text-cream font-semibold group-hover:text-primary transition">Do you host large groups?</span><span class="text-primary text-xl">+</span></button>
+                        <div class="faq-answer hidden px-6 pb-5"><p class="text-cream/50 text-sm">Yes! Private dining for groups of 20+. Contact us directly for private event bookings.</p></div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="100" class="bg-dark rounded-xl border border-cream/5 overflow-hidden">
+                        <button class="faq-btn w-full text-left px-6 py-5 flex items-center justify-between group" onclick="toggleFaq(this)"><span class="text-cream font-semibold group-hover:text-primary transition">Is there a dress code?</span><span class="text-primary text-xl">+</span></button>
+                        <div class="faq-answer hidden px-6 pb-5"><p class="text-cream/50 text-sm">Smart casual — come as you are! Saturday nights tend to dress up, but no strict code.</p></div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="150" class="bg-dark rounded-xl border border-cream/5 overflow-hidden">
+                        <button class="faq-btn w-full text-left px-6 py-5 flex items-center justify-between group" onclick="toggleFaq(this)"><span class="text-cream font-semibold group-hover:text-primary transition">Vegetarian/vegan options?</span><span class="text-primary text-xl">+</span></button>
+                        <div class="faq-answer hidden px-6 pb-5"><p class="text-cream/50 text-sm">Yes! We have several options and can accommodate most dietary restrictions.</p></div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="200" class="bg-dark rounded-xl border border-cream/5 overflow-hidden">
+                        <button class="faq-btn w-full text-left px-6 py-5 flex items-center justify-between group" onclick="toggleFaq(this)"><span class="text-cream font-semibold group-hover:text-primary transition">Is parking available?</span><span class="text-primary text-xl">+</span></button>
+                        <div class="faq-answer hidden px-6 pb-5"><p class="text-cream/50 text-sm">Free street parking nearby and a paid lot 1 block away. Arrive early on weekends.</p></div>
+                    </div>
+                    <div data-aos="fade-up" data-aos-delay="250" class="bg-dark rounded-xl border border-cream/5 overflow-hidden">
+                        <button class="faq-btn w-full text-left px-6 py-5 flex items-center justify-between group" onclick="toggleFaq(this)"><span class="text-cream font-semibold group-hover:text-primary transition">Birthday parties?</span><span class="text-primary text-xl">+</span></button>
+                        <div class="faq-answer hidden px-6 pb-5"><p class="text-cream/50 text-sm">We love birthdays! Custom decorations, cake, and special menus available.</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER
+         ========================================== -->
+    <footer class="bg-dark border-t border-cream/5 py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-12 mb-12">
+                <div class="md:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center"><span class="font-heading text-dark text-xl font-bold">B</span></div>
+                        <div><h3 class="font-heading text-primary text-xl font-bold">Bull & Malarkey's</h3><p class="text-cream/40 text-xs tracking-[3px] uppercase">Restaurant & Bar</p></div>
+                    </div>
+                    <p class="text-cream/50 max-w-md leading-relaxed">Where bold flavors meet good times. Serving the community with exceptional food, drinks, and entertainment since 2009.</p>
+                </div>
+                <div>
+                    <h4 class="font-heading text-cream text-lg font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#hero" class="text-cream/50 hover:text-primary transition text-sm">Home</a></li>
+                        <li><a href="#menu" class="text-cream/50 hover:text-primary transition text-sm">Menu</a></li>
+                        <li><a href="#events" class="text-cream/50 hover:text-primary transition text-sm">Events</a></li>
+                        <li><a href="#about" class="text-cream/50 hover:text-primary transition text-sm">About</a></li>
+                        <li><a href="#gallery" class="text-cream/50 hover:text-primary transition text-sm">Gallery</a></li>
+                        <li><a href="#contact" class="text-cream/50 hover:text-primary transition text-sm">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-heading text-cream text-lg font-bold mb-4">Stay Updated</h4>
+                    <p class="text-cream/50 text-sm mb-4">Get the latest events & specials.</p>
+                    <form class="flex" onsubmit="event.preventDefault(); this.innerHTML='<p class=\'text-primary text-sm py-3\'>✅ Subscribed!</p>';">
+                        <input type="email" required placeholder="Your email" class="form-input bg-darkLight border border-cream/10 text-cream px-4 py-3 rounded-l text-sm flex-1 placeholder:text-cream/20">
+                        <button class="bg-primary text-dark px-4 py-3 rounded-r font-semibold text-sm hover:bg-primary/90 transition">→</button>
+                    </form>
+                </div>
+            </div>
+            <div class="border-t border-cream/5 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-cream/30 text-sm">© <span id="currentYear"></span> Bull & Malarkey's. All rights reserved.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="text-cream/30 hover:text-primary transition text-sm">Privacy Policy</a>
+                    <a href="#" class="text-cream/30 hover:text-primary transition text-sm">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         LIGHTBOX
+         ========================================== -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 text-white text-4xl hover:text-primary transition z-10 bg-transparent border-none cursor-pointer">✕</button>
+        <button onclick="event.stopPropagation(); changeLightbox(-1)" class="absolute left-6 text-white text-5xl hover:text-primary transition z-10 bg-transparent border-none cursor-pointer">‹</button>
+        <img id="lightboxImg" src="" alt="Gallery">
+        <button onclick="event.stopPropagation(); changeLightbox(1)" class="absolute right-6 text-white text-5xl hover:text-primary transition z-10 bg-transparent border-none cursor-pointer">›</button>
+    </div>
+
+    <!-- BACK TO TOP -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+    <!-- ==========================================
+         SCRIPTS
+         ========================================== -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // ==========================================
+        // INITIALIZE
+        // ==========================================
+        AOS.init({ duration: 800, easing: 'ease-out-cubic', once: true, offset: 80 });
+
+        // Page Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => { document.getElementById('pageLoader').classList.add('loaded'); }, 800);
+        });
+
+        // Current Year
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        // ==========================================
+        // NAVBAR SCROLL
+        // ==========================================
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            // Navbar background
+            if (window.scrollY > 80) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+
+            // Back to top
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+
+            // Active nav link
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 200;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active', 'text-primary', 'font-semibold');
+                link.classList.add('text-cream/70');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active', 'text-primary', 'font-semibold');
+                    link.classList.remove('text-cream/70');
+                }
+            });
+        });
+
+        // ==========================================
+        // MOBILE MENU
+        // ==========================================
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        let menuOpen = false;
+
+        menuToggle.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            if (menuOpen) {
+                mobileMenu.classList.remove('translate-x-full');
+                mobileMenu.classList.add('translate-x-0');
+                menuToggle.classList.add('hamburger-active');
+                document.body.style.overflow = 'hidden';
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.classList.remove('translate-x-0');
+            mobileMenu.classList.add('translate-x-full');
+            menuToggle.classList.remove('hamburger-active');
+            document.body.style.overflow = '';
+        }
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // ==========================================
+        // MENU FILTER
+        // ==========================================
+        function filterMenu(category, btn) {
+            // Update buttons
+            document.querySelectorAll('#menu .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // Filter categories
+            document.querySelectorAll('.menu-category').forEach(cat => {
+                if (category === 'all' || cat.getAttribute('data-menu-cat') === category) {
+                    cat.style.display = '';
+                } else {
+                    cat.style.display = 'none';
+                }
+            });
+        }
+
+        // ==========================================
+        // GALLERY FILTER
+        // ==========================================
+        function filterGallery(category, btn) {
+            document.querySelectorAll('#gallery .filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            document.querySelectorAll('.gal-item').forEach(item => {
+                if (category === 'all' || item.getAttribute('data-gal-cat') === category) {
+                    item.style.display = '';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // ==========================================
+        // LIGHTBOX
+        // ==========================================
+        const galleryImages = [
+            'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1200',
+            'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1200',
+            'https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=1200',
+            'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=1200',
+            'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200',
+            'https://images.unsplash.com/photo-1536935338788-846bb9981813?w=1200',
+            'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=1200',
+            'https://images.unsplash.com/photo-1548340748-6d2b7d7da280?w=1200',
+            'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200',
+            'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=1200',
+            'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1200',
+            'https://images.unsplash.com/photo-1560508180-03f285f67ded?w=1200',
+        ];
+        let currentLightboxIndex = 0;
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            document.getElementById('lightboxImg').src = galleryImages[index];
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightbox(dir) {
+            currentLightboxIndex = (currentLightboxIndex + dir + galleryImages.length) % galleryImages.length;
+            document.getElementById('lightboxImg').src = galleryImages[currentLightboxIndex];
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeLightbox(1);
+            if (e.key === 'ArrowLeft') changeLightbox(-1);
+        });
+
+        // ==========================================
+        // RESERVATION FORM
+        // ==========================================
+        document.getElementById('reservationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            this.style.display = 'none';
+            document.getElementById('successMsg').classList.remove('hidden');
+        });
+
+        // ==========================================
+        // FAQ ACCORDION
+        // ==========================================
+        function toggleFaq(btn) {
+            const answer = btn.nextElementSibling;
+            const icon = btn.querySelector('span:last-child');
+            const isOpen = !answer.classList.contains('hidden');
+
+            // Close all
+            document.querySelectorAll('.faq-answer').forEach(a => a.classList.add('hidden'));
+            document.querySelectorAll('.faq-btn span:last-child').forEach(i => i.textContent = '+');
+
+            // Open clicked (if it was closed)
+            if (!isOpen) {
+                answer.classList.remove('hidden');
+                icon.textContent = '−';
+            }
+        }
+
+        // ==========================================
+        // SMOOTH SCROLL FOR ALL ANCHOR LINKS
+        // ==========================================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const pos = target.offsetTop - offset;
+                    window.scrollTo({ top: pos, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ==========================================
+        // CONSOLE BRANDING
+        // ==========================================
+        console.log('%c🐂 Bull & Malarkeys %c Website Built for $5,000 ', 'background:#D4A843;color:#0D0D0D;font-size:16px;font-weight:bold;padding:8px 12px;border-radius:4px 0 0 4px;', 'background:#0D0D0D;color:#D4A843;font-size:16px;padding:8px 12px;border-radius:0 4px 4px 0;');
+    </script>
+</body>
+</html>
